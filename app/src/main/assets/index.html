@@ -7,99 +7,63 @@
 <meta name="theme-color" content="#090e1b">
 <title>PSVault</title>
 <style>
-:root{
- --bg:#090e1b;--panel:#121c30;--panel2:#18253d;
- --blue:#3985ff;--text:#f4f7ff;--muted:#91a1bd;
- --line:#263652;--green:#45c994;--red:#ed6b79;
-}
+:root{--bg:#090e1b;--panel:#121c30;--panel2:#18253d;--blue:#3985ff;--text:#f4f7ff;--muted:#91a1bd;--line:#263652;--green:#45c994;--red:#ed6b79}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font:15px system-ui,-apple-system,sans-serif;padding:0 0 85px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,sans-serif;padding:0 0 85px}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{height:65px;display:flex;align-items:center;
- justify-content:space-between;padding:0 17px;
- position:sticky;top:0;background:#090e1bf2;z-index:5;
- border-bottom:1px solid var(--line)}
+header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;background:#090e1bf2;z-index:5;border-bottom:1px solid var(--line)}
 .logo{font-size:25px;font-weight:850;letter-spacing:-1px}
 .logo span{color:var(--blue)}
-.headerbtn{background:var(--panel);border:1px solid var(--line);
- color:white;border-radius:12px;padding:9px 13px}
+.headerbtn{background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:9px 13px}
 main{padding:17px}
 .page{display:none}.page.active{display:block}
 h1{font-size:25px;margin:5px 0 17px}
 h2{font-size:19px;margin:0}
 .muted{color:var(--muted)}
-.hero{padding:23px;border-radius:20px;
- background:linear-gradient(125deg,#10264f,#174c9b 65%,#10213f);
- border:1px solid #2859a0;margin-bottom:22px}
+.hero{padding:23px;border-radius:20px;background:linear-gradient(125deg,#10264f,#174c9b 65%,#10213f);border:1px solid #2859a0;margin-bottom:22px}
 .hero small{color:#b8d2ff;letter-spacing:1px}
 .hero h1{font-size:26px;margin:10px 0}
 .hero p{color:#c3d7fa;margin:0}
-.section{display:flex;justify-content:space-between;
- align-items:center;margin:23px 0 13px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:23px 0 13px}
 .link{color:#6ca5ff;background:none;border:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);
- background:var(--panel);border:1px solid var(--line);
- border-radius:17px;padding:16px 4px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px 4px;text-align:center}
 .stats strong{display:block;font-size:21px}
 .stats small{font-size:11px;color:var(--muted)}
 .games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .game{min-width:0;cursor:pointer}
-.cover{aspect-ratio:3/4;border-radius:11px;overflow:hidden;
- background:linear-gradient(145deg,#244b85,#111a2e);
- display:flex;align-items:end;padding:9px;font-weight:750;
- font-size:13px;background-size:cover;background-position:center;
- box-shadow:inset 0 -45px 35px -30px #000}
+.cover{aspect-ratio:3/4;border-radius:11px;overflow:hidden;background:linear-gradient(145deg,#244b85,#111a2e);display:flex;align-items:end;padding:9px;font-weight:750;font-size:13px;background-size:cover;background-position:center;box-shadow:inset 0 -45px 35px -30px #000}
 .game p{font-size:12px;font-weight:650;margin:7px 0 3px}
 .game small{font-size:11px;color:var(--muted)}
-.search{width:100%;padding:13px 15px;border-radius:13px;
- background:var(--panel);border:1px solid var(--line);
- color:white;outline:none;margin:10px 0}
+.search{width:100%;padding:13px 15px;border-radius:13px;background:var(--panel);border:1px solid var(--line);color:white;outline:none;margin:10px 0}
 .search:focus{border-color:var(--blue)}
 .filters{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}
-.chip{white-space:nowrap;border:1px solid var(--line);
- background:var(--panel);color:var(--muted);
- padding:8px 13px;border-radius:20px}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;border-radius:20px}
 .chip.active{background:#1b4e9a;border-color:var(--blue);color:white}
-.bottom{position:fixed;bottom:0;left:0;right:0;
- display:flex;justify-content:space-around;
- background:#10192bed;backdrop-filter:blur(15px);
- border-top:1px solid var(--line);padding:10px 2px;
- padding-bottom:calc(10px + env(safe-area-inset-bottom));z-index:8}
-.bottom button{background:none;border:0;color:var(--muted);
- font-size:11px;min-width:20%;padding:2px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#10192bed;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:10px 2px;padding-bottom:calc(10px + env(safe-area-inset-bottom));z-index:8}
+.bottom button{background:none;border:0;color:var(--muted);font-size:11px;min-width:20%;padding:2px}
 .bottom button.active{color:#70aaff}
 .bottom b{font-size:19px;display:block;margin-bottom:2px}
-.card{background:var(--panel);border:1px solid var(--line);
- border-radius:17px;padding:16px;margin:12px 0}
-.field{display:block;width:100%;padding:12px;
- margin:8px 0 13px;background:#0c1425;
- color:white;border:1px solid var(--line);border-radius:11px}
-.primary{background:var(--blue);border:0;color:white;
- border-radius:11px;padding:12px 16px;font-weight:650}
-.secondary{background:var(--panel2);border:1px solid var(--line);
- color:white;border-radius:11px;padding:11px 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}
+.field{display:block;width:100%;padding:12px;margin:8px 0 13px;background:#0c1425;color:white;border:1px solid var(--line);border-radius:11px}
+.primary{background:var(--blue);border:0;color:white;border-radius:11px;padding:12px 16px;font-weight:650}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:11px;padding:11px 14px}
 .danger{color:var(--red)}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.detailcover{height:190px;border-radius:17px;
- background:linear-gradient(135deg,#244b85,#10182b);
- background-size:cover;background-position:center;
- display:flex;align-items:end;padding:16px;font-size:22px;font-weight:800}
+.detailcover{height:190px;border-radius:17px;background:linear-gradient(135deg,#244b85,#10182b);background-size:cover;background-position:center;display:flex;align-items:end;padding:16px;font-size:22px;font-weight:800}
 .empty{text-align:center;padding:35px 12px;color:var(--muted)}
 label{font-size:13px;color:var(--muted)}
 textarea{resize:vertical;min-height:75px}
 hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 .hidden{display:none!important}
+#catalogMore{margin:17px 0;width:100%}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">PS<span>Vault</span></div>
  <button class="headerbtn" onclick="navigate('catalog')">⌕ Поиск</button>
 </header>
-
 <main>
 <section id="home" class="page active">
  <div class="hero">
@@ -113,8 +77,7 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   <div><strong id="homeHours">0 ч</strong><small>Время</small></div>
   <div><strong id="homeGames">0</strong><small>В библиотеке</small></div>
  </div>
- <div class="section"><h2>Недавние игры</h2>
-  <button class="link" onclick="navigate('library')">Все →</button></div>
+ <div class="section"><h2>Недавние игры</h2><button class="link" onclick="navigate('library')">Все →</button></div>
  <div id="recent" class="games"></div>
  <div class="section"><h2>Быстрый доступ</h2></div>
  <div class="row">
@@ -122,29 +85,22 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   <button class="secondary" onclick="openAdd()">＋ Добавить игру</button>
  </div>
 </section>
-
 <section id="catalog" class="page">
  <h1>Каталог PS4</h1>
- <input id="catalogSearch" class="search"
-  placeholder="Название игры..." oninput="renderCatalog()">
+ <input id="catalogSearch" class="search" placeholder="Название игры..." oninput="catalogPage=0;renderCatalog()">
  <div class="filters">
   <button class="chip active" data-filter="all" onclick="setFilter('all')">Все</button>
   <button class="chip" data-filter="library" onclick="setFilter('library')">В библиотеке</button>
   <button class="chip" data-filter="not" onclick="setFilter('not')">Не добавлены</button>
  </div>
- <div class="muted" id="catalogCount">Каталог</div>
+ <div class="muted" id="catalogCount">Загрузка каталога...</div>
  <div id="catalogGames" class="games"></div>
- <button class="primary" style="width:100%;margin-top:17px"
-  onclick="openAdd()">＋ Добавить игру вручную</button>
- <p class="muted" style="font-size:12px">
-  Каталог будет расширяться подключением внешней базы игр.
- </p>
+ <button id="catalogMore" class="secondary hidden" onclick="showMore()">Показать ещё</button>
+ <button class="primary" style="width:100%;margin-top:17px" onclick="openAdd()">＋ Добавить игру вручную</button>
 </section>
-
 <section id="library" class="page">
  <h1>Моя библиотека</h1>
- <input id="librarySearch" class="search"
-  placeholder="Найти игру..." oninput="renderLibrary()">
+ <input id="librarySearch" class="search" placeholder="Найти игру..." oninput="renderLibrary()">
  <div class="filters">
   <button class="chip active" data-status="all" onclick="setStatus('all')">Все</button>
   <button class="chip" data-status="planned" onclick="setStatus('planned')">В планах</button>
@@ -154,7 +110,6 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
  </div>
  <div id="libraryGames" class="games"></div>
 </section>
-
 <section id="stats" class="page">
  <h1>Статистика</h1>
  <div class="stats">
@@ -162,25 +117,14 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
   <div><strong id="statHours">0</strong><small>Часов</small></div>
   <div><strong id="statRating">—</strong><small>Средняя оценка</small></div>
  </div>
- <div class="card">
-  <h2>Распределение игр</h2>
-  <p id="statStatuses" class="muted"></p>
- </div>
- <div class="card">
-  <h2>Твои оценки</h2>
-  <p id="statRatings" class="muted"></p>
- </div>
- <div class="card">
-  <h2>История прохождений</h2>
-  <div id="statHistory" class="muted"></div>
- </div>
+ <div class="card"><h2>Распределение игр</h2><p id="statStatuses" class="muted"></p></div>
+ <div class="card"><h2>Твои оценки</h2><p id="statRatings" class="muted"></p></div>
+ <div class="card"><h2>История прохождений</h2><div id="statHistory" class="muted"></div></div>
 </section>
-
 <section id="profile" class="page">
  <h1>Профиль</h1>
  <div class="card">
-  <h2>PSVault</h2>
-  <p class="muted">Личная игровая библиотека PS4</p>
+  <h2>PSVault</h2><p class="muted">Личная игровая библиотека PS4</p>
   <p>Версия приложения: 1.0.0</p>
  </div>
  <div class="card">
@@ -192,52 +136,36 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
    <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)">
   </div>
  </div>
- <div class="card">
-  <h2>Добавление игры</h2>
-  <button class="secondary" onclick="openAdd()">＋ Новая игра</button>
- </div>
+ <div class="card"><h2>Добавление игры</h2><button class="secondary" onclick="openAdd()">＋ Новая игра</button></div>
  <div class="card">
   <h2>Данные приложения</h2>
   <p class="muted">Все данные пока хранятся локально на устройстве.</p>
   <button class="secondary danger" onclick="clearData()">Очистить библиотеку</button>
  </div>
 </section>
-
 <section id="detail" class="page">
  <button class="secondary" onclick="goBack()">← Назад</button>
  <div id="detailContent"></div>
 </section>
-
 <section id="editor" class="page">
  <button class="secondary" onclick="goBack()">← Назад</button>
  <h1 id="editorTitle">Новая игра</h1>
  <div class="card">
-  <label>Название</label>
-  <input id="fTitle" class="field" placeholder="Название игры">
-  <label>Обложка (URL изображения)</label>
-  <input id="fCover" class="field" placeholder="https://...">
+  <label>Название</label><input id="fTitle" class="field" placeholder="Название игры">
+  <label>Обложка (URL изображения)</label><input id="fCover" class="field" placeholder="https://...">
   <label>Статус</label>
   <select id="fStatus" class="field">
-   <option value="planned">В планах</option>
-   <option value="playing">Играю</option>
-   <option value="completed">Пройдена</option>
-   <option value="dropped">Брошена</option>
+   <option value="planned">В планах</option><option value="playing">Играю</option><option value="completed">Пройдена</option><option value="dropped">Брошена</option>
   </select>
-  <label>Оценка от 1 до 10</label>
-  <input id="fRating" class="field" type="number" min="1" max="10" placeholder="—">
-  <label>Время в игре (часы)</label>
-  <input id="fHours" class="field" type="number" min="0" placeholder="0">
-  <label>Дата прохождения</label>
-  <input id="fDate" class="field" type="date">
-  <label>Жанр</label>
-  <input id="fGenre" class="field" placeholder="Экшен, RPG...">
-  <label>Заметки</label>
-  <textarea id="fNotes" class="field"></textarea>
+  <label>Оценка от 1 до 10</label><input id="fRating" class="field" type="number" min="1" max="10" placeholder="—">
+  <label>Время в игре (часы)</label><input id="fHours" class="field" type="number" min="0" placeholder="0">
+  <label>Дата прохождения</label><input id="fDate" class="field" type="date">
+  <label>Жанр</label><input id="fGenre" class="field" placeholder="Экшен, RPG...">
+  <label>Заметки</label><textarea id="fNotes" class="field"></textarea>
   <button class="primary" style="width:100%" onclick="saveGame()">Сохранить игру</button>
  </div>
 </section>
 </main>
-
 <nav class="bottom">
  <button class="active" data-page="home" onclick="navigate('home')"><b>⌂</b>Главная</button>
  <button data-page="catalog" onclick="navigate('catalog')"><b>▦</b>Каталог</button>
@@ -245,73 +173,94 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
  <button data-page="stats" onclick="navigate('stats')"><b>◷</b>Статистика</button>
  <button data-page="profile" onclick="navigate('profile')"><b>♙</b>Профиль</button>
 </nav>
-
 <script>
 const KEY='psvault_library_v1';
-let games=JSON.parse(localStorage.getItem(KEY)||'[]');
+let games=[];
+try{games=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(games))games=[]}catch(e){games=[]}
+let catalogGames=[];
+let catalogLoaded=false;
+let catalogError=false;
 let catalogFilter='all',statusFilter='all',editingId=null;
 let currentPage='home',previousPage='home';
+let catalogPage=0;
+const PAGE_SIZE=60;
 
-const demo=[
- ['The Last of Us Remastered','completed',42,'Adventure'],
- ['God of War','completed',28,'Action'],
- ['Ghost of Tsushima','playing',35,'Action'],
- ['Bloodborne','planned',0,'RPG'],
- ['Days Gone','planned',0,'Action'],
- ['Horizon Zero Dawn','dropped',12,'Adventure']
-];
-
-function save(){localStorage.setItem(KEY,JSON.stringify(games));refresh()}
-function refresh(){
- renderHome();renderLibrary();renderCatalog();renderStats();
+function loadCatalog(){
+ const path='catalog/games_final.json';
+ fetch(path).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+ .then(data=>{
+  if(!Array.isArray(data))throw new Error('Invalid catalog');
+  catalogGames=data;
+  catalogLoaded=true;
+  catalogError=false;
+  renderCatalog();
+ }).catch(err=>{
+  console.error('PSVault catalog:',err);
+  catalogError=true;
+  document.getElementById('catalogCount').textContent='Не удалось загрузить каталог. Проверь файл games_final.json.';
+ });
 }
+function save(){localStorage.setItem(KEY,JSON.stringify(games));refresh()}
+function refresh(){renderHome();renderLibrary();renderCatalog();renderStats()}
 function navigate(page){
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  const el=document.getElementById(page);if(el)el.classList.add('active');
  document.querySelectorAll('.bottom button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
  if(page!=='detail'&&page!=='editor')currentPage=page;
- refresh();
- window.scrollTo(0,0);
+ refresh();window.scrollTo(0,0);
 }
 function goBack(){navigate(previousPage)}
-function statusName(s){
- return ({planned:'В планах',playing:'Играю',completed:'Пройдена',dropped:'Брошена'})[s]||'В планах';
-}
+function statusName(s){return({planned:'В планах',playing:'Играю',completed:'Пройдена',dropped:'Брошена'})[s]||'В планах'}
 function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function cover(g){
- const bg=g.cover?`background-image:url('${safe(g.cover)}')`:'';
- return `<div class="cover" style="${bg}">${g.cover?'':safe(g.title)}</div>`;
+ const url=g.cover||'';
+ const bg=url?`background-image:url('${safe(url)}')`:'';
+ return `<div class="cover" style="${bg}">${url?'':safe(g.title)}</div>`;
 }
 function card(g){
- return `<article class="game" onclick="openDetail('${g.id}')">
- ${cover(g)}<p>${safe(g.title)}</p><small>${statusName(g.status)}</small></article>`;
+ return `<article class="game" onclick="openDetail('${safe(g.id)}')">${cover(g)}<p>${safe(g.title)}</p><small>${statusName(g.status)}</small></article>`;
+}
+function catalogCard(g){
+ const inLibrary=games.some(x=>String(x.id)===String(g.id));
+ const image=g.background_image||'';
+ const bg=image?`background-image:url('${safe(image)}')`:'';
+ return `<article class="game" onclick="openCatalogGame('${safe(g.id)}')">
+ <div class="cover" style="${bg}">${image?'':safe(g.name)}</div>
+ <p>${safe(g.name)}</p><small>${inLibrary?'✓ В библиотеке':safe(g.year||'PS4')}</small>
+ </article>`;
 }
 function renderHome(){
  const completed=games.filter(g=>g.status==='completed');
  document.getElementById('homeCompleted').textContent=completed.length;
  document.getElementById('homeHours').textContent=games.reduce((a,g)=>a+(+g.hours||0),0)+' ч';
  document.getElementById('homeGames').textContent=games.length;
- document.getElementById('recent').innerHTML=games.length?
- [...games].reverse().slice(0,6).map(card).join(''):
- '<div class="empty" style="grid-column:1/-1">Библиотека пока пуста.<br>Добавь свою первую игру.</div>';
+ document.getElementById('recent').innerHTML=games.length?[...games].reverse().slice(0,6).map(card).join(''):'<div class="empty" style="grid-column:1/-1">Библиотека пока пуста.<br>Добавь свою первую игру.</div>';
 }
 function renderLibrary(){
  const q=(document.getElementById('librarySearch')?.value||'').toLowerCase();
- let list=games.filter(g=>g.title.toLowerCase().includes(q));
+ let list=games.filter(g=>String(g.title||'').toLowerCase().includes(q));
  if(statusFilter!=='all')list=list.filter(g=>g.status===statusFilter);
- document.getElementById('libraryGames').innerHTML=list.length?list.map(card).join(''):
- '<div class="empty" style="grid-column:1/-1">Игры не найдены</div>';
+ document.getElementById('libraryGames').innerHTML=list.length?list.map(card).join(''):'<div class="empty" style="grid-column:1/-1">Игры не найдены</div>';
 }
 function renderCatalog(){
- const q=(document.getElementById('catalogSearch')?.value||'').toLowerCase();
- let list=games.filter(g=>g.title.toLowerCase().includes(q));
- if(catalogFilter==='library')list=list;
- if(catalogFilter==='not')list=[];
- document.getElementById('catalogCount').textContent=
- catalogFilter==='not'?'Внешняя база игр ещё не подключена':`В твоей библиотеке: ${list.length}`;
- document.getElementById('catalogGames').innerHTML=list.length?list.map(card).join(''):
- '<div class="empty" style="grid-column:1/-1">Пока нет результатов.<br>Добавь игру вручную или подключи каталог.</div>';
+ const count=document.getElementById('catalogCount');
+ const grid=document.getElementById('catalogGames');
+ const more=document.getElementById('catalogMore');
+ if(!catalogLoaded){
+  if(!catalogError)count.textContent='Загрузка каталога...';
+  grid.innerHTML='<div class="empty" style="grid-column:1/-1">Подготавливаем каталог игр...</div>';
+  more.classList.add('hidden');return;
+ }
+ const q=(document.getElementById('catalogSearch')?.value||'').trim().toLowerCase();
+ let list=catalogGames.filter(g=>String(g.name||'').toLowerCase().includes(q));
+ if(catalogFilter==='library')list=list.filter(g=>games.some(x=>String(x.id)===String(g.id)));
+ if(catalogFilter==='not')list=list.filter(g=>!games.some(x=>String(x.id)===String(g.id)));
+ count.textContent=`Найдено: ${list.length.toLocaleString('ru-RU')} · Всего в каталоге: ${catalogGames.length.toLocaleString('ru-RU')}`;
+ const visible=list.slice(0,(catalogPage+1)*PAGE_SIZE);
+ grid.innerHTML=visible.length?visible.map(catalogCard).join(''):'<div class="empty" style="grid-column:1/-1">Игры не найдены</div>';
+ if(visible.length<list.length)more.classList.remove('hidden');else more.classList.add('hidden');
 }
+function showMore(){catalogPage++;renderCatalog()}
 function renderStats(){
  const completed=games.filter(g=>g.status==='completed');
  const rated=games.filter(g=>+g.rating>0);
@@ -320,34 +269,54 @@ function renderStats(){
  document.getElementById('statCompleted').textContent=completed.length;
  document.getElementById('statHours').textContent=hours;
  document.getElementById('statRating').textContent=avg;
- document.getElementById('statStatuses').textContent=
- ['planned','playing','completed','dropped'].map(s=>statusName(s)+': '+games.filter(g=>g.status===s).length).join(' · ');
- document.getElementById('statRatings').textContent=rated.length?
- rated.map(g=>g.title+': '+g.rating+'/10').join(' · '):'Оценок пока нет';
- document.getElementById('statHistory').innerHTML=completed.length?
- completed.map(g=>`<p>${safe(g.title)} — ${safe(g.date||'Дата не указана')}</p>`).join(''):
- 'Пока нет завершённых игр';
+ document.getElementById('statStatuses').textContent=['planned','playing','completed','dropped'].map(s=>statusName(s)+': '+games.filter(g=>g.status===s).length).join(' · ');
+ document.getElementById('statRatings').textContent=rated.length?rated.map(g=>g.title+': '+g.rating+'/10').join(' · '):'Оценок пока нет';
+ document.getElementById('statHistory').innerHTML=completed.length?completed.map(g=>`<p>${safe(g.title)} — ${safe(g.date||'Дата не указана')}</p>`).join(''):'Пока нет завершённых игр';
 }
-function setFilter(f){
- catalogFilter=f;
- document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));
- renderCatalog();
+function setFilter(f){catalogFilter=f;catalogPage=0;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));renderCatalog()}
+function setStatus(s){statusFilter=s;document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('active',x.dataset.status===s));renderLibrary()}
+function openCatalogGame(id){
+ const g=catalogGames.find(x=>String(x.id)===String(id));if(!g)return;
+ const existing=games.find(x=>String(x.id)===String(g.id));
+ previousPage=currentPage;
+ const genres=Array.isArray(g.genres)?g.genres.join(', '):'';
+ const date=g.ps4_release_date||'Дата неизвестна';
+ const description=g.description||'Описание отсутствует.';
+ const image=g.background_image||'';
+ document.getElementById('detailContent').innerHTML=`
+ <div class="detailcover" style="${image?`background-image:url('${safe(image)}')`:''}">${image?'':safe(g.name)}</div>
+ <h1>${safe(g.name)}</h1>
+ <p class="muted">${safe(g.year||'')} · ${safe(genres||'Жанр не указан')}</p>
+ <div class="card">
+  <p><b>Дата выхода:</b> ${safe(date)}</p>
+  <p><b>Оценка RAWG:</b> ${g.rating??'—'}</p>
+  <p><b>PS4:</b> ${g.ps4_verified?'Проверена':'В каталоге'}</p>
+  <p>${safe(description)}</p>
+ </div>
+ ${existing?`<div class="card"><b>Уже в твоей библиотеке</b><p>${statusName(existing.status)}</p><button class="primary" onclick="openDetail('${safe(existing.id)}')">Открыть в библиотеке</button></div>`:`<button class="primary" style="width:100%" onclick="addCatalogGame('${safe(g.id)}')">＋ Добавить в библиотеку</button>`}`;
+ navigate('detail');
 }
-function setStatus(s){
- statusFilter=s;
- document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('active',x.dataset.status===s));
- renderLibrary();
+function addCatalogGame(id){
+ const g=catalogGames.find(x=>String(x.id)===String(id));if(!g)return;
+ if(games.some(x=>String(x.id)===String(g.id))){alert('Эта игра уже есть в библиотеке');return}
+ games.push({
+  id:String(g.id),title:g.name,cover:g.background_image||'',
+  status:'planned',rating:'',hours:'',date:'',
+  genre:Array.isArray(g.genres)?g.genres.join(', '):'',
+  notes:''
+ });
+ save();alert('Игра добавлена в библиотеку');
+ openDetail(String(g.id));
 }
 function openAdd(){
  previousPage=currentPage;editingId=null;
  document.getElementById('editorTitle').textContent='Новая игра';
  ['fTitle','fCover','fRating','fHours','fDate','fGenre','fNotes'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('fStatus').value='planned';
- navigate('editor');
+ document.getElementById('fStatus').value='planned';navigate('editor');
 }
 function openEdit(id){
- const g=games.find(x=>x.id===id);if(!g)return;
- previousPage='detail';editingId=id;
+ const g=games.find(x=>String(x.id)===String(id));if(!g)return;
+ previousPage='detail';editingId=String(id);
  document.getElementById('editorTitle').textContent='Изменить игру';
  document.getElementById('fTitle').value=g.title;
  document.getElementById('fCover').value=g.cover||'';
@@ -372,12 +341,12 @@ function saveGame(){
  genre:document.getElementById('fGenre').value.trim(),
  notes:document.getElementById('fNotes').value.trim()
  };
- const i=games.findIndex(g=>g.id===data.id);
- if(i>=0)games[i]=data;else games.push(data);
+ const i=games.findIndex(g=>String(g.id)===String(data.id));
+ if(i>=0)games[i]={...games[i],...data};else games.push(data);
  save();navigate(previousPage);
 }
 function openDetail(id){
- const g=games.find(x=>x.id===id);if(!g)return;
+ const g=games.find(x=>String(x.id)===String(id));if(!g)return;
  previousPage=currentPage;
  document.getElementById('detailContent').innerHTML=`
  <div class="detailcover" style="${g.cover?`background-image:url('${safe(g.cover)}')`:''}">${g.cover?'':safe(g.title)}</div>
@@ -386,40 +355,58 @@ function openDetail(id){
  <div class="stats">
  <div><strong>${g.hours||0}</strong><small>Часов</small></div>
  <div><strong>${g.rating||'—'}</strong><small>Оценка</small></div>
+ <div><str
+ong>${g.hours||0}</strong><small>Часов</small></div>
+ <div><strong>${g.rating||'—'}</strong><small>Оценка</small></div>
  <div><strong>${g.date||'—'}</strong><small>Дата</small></div>
  </div>
  <div class="card"><h2>Заметки</h2><p>${safe(g.notes||'Нет заметок')}</p></div>
- <div class="row"><button class="primary" onclick="openEdit('${g.id}')">Изменить</button>
- <button class="secondary danger" onclick="deleteGame('${g.id}')">Удалить</button></div>`;
+ <div class="row">
+ <button class="primary" onclick="openEdit('${safe(g.id)}')">Изменить</button>
+ <button class="secondary danger" onclick="deleteGame('${safe(g.id)}')">Удалить</button>
+ </div>`;
  navigate('detail');
 }
 function deleteGame(id){
  if(!confirm('Удалить игру из библиотеки?'))return;
- games=games.filter(g=>g.id!==id);save();navigate(previousPage);
+ games=games.filter(g=>String(g.id)!==String(id));
+ save();
+ navigate(previousPage);
 }
 function exportData(){
  const blob=new Blob([JSON.stringify({app:'PSVault',version:1,games},null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);
- a.download='PSVault-backup.json';a.click();URL.revokeObjectURL(a.href);
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='PSVault-backup.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
 }
 function importData(e){
- const file=e.target.files[0];if(!file)return;
+ const file=e.target.files[0];
+ if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
- try{
- const data=JSON.parse(reader.result);
- if(!Array.isArray(data.games))throw new Error();
- if(!confirm('Заменить текущую библиотеку импортированными данными?'))return;
- games=data.games;save();alert('Библиотека восстановлена');
- }catch(err){alert('Не удалось прочитать резервную копию')}
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data.games))throw new Error();
+   if(!confirm('Заменить текущую библиотеку импортированными данными?'))return;
+   games=data.games;
+   save();
+   alert('Библиотека восстановлена');
+  }catch(err){
+   alert('Не удалось прочитать резервную копию');
+  }
  };
- reader.readAsText(file);e.target.value='';
+ reader.readAsText(file);
+ e.target.value='';
 }
 function clearData(){
  if(!confirm('Точно очистить всю библиотеку? Это нельзя отменить.'))return;
- games=[];save();
+ games=[];
+ save();
 }
 refresh();
+loadCatalog();
 </script>
 </body>
 </html>
