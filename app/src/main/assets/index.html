@@ -186,20 +186,30 @@ let catalogPage=0;
 const PAGE_SIZE=60;
 
 function loadCatalog(){
- const path='catalog/games_final.json';
- fetch(path).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
- .then(data=>{
-  if(!Array.isArray(data))throw new Error('Invalid catalog');
+ try{
+  const raw=window.PSVaultAssets.readCatalog();
+  const data=JSON.parse(raw);
+
+  if(!Array.isArray(data)){
+   throw new Error('Каталог имеет неверный формат');
+  }
+
   catalogGames=data;
   catalogLoaded=true;
   catalogError=false;
   renderCatalog();
- }).catch(err=>{
+
+  console.log('PSVault: загружено игр:',catalogGames.length);
+ }catch(err){
   console.error('PSVault catalog:',err);
   catalogError=true;
-  document.getElementById('catalogCount').textContent='Не удалось загрузить каталог. Проверь файл games_final.json.';
- });
+  document.getElementById('catalogCount').textContent=
+   'Ошибка загрузки каталога: '+err.message;
+  document.getElementById('catalogGames').innerHTML=
+   '<div class="empty" style="grid-column:1/-1">Не удалось загрузить каталог игр.</div>';
+ }
 }
+
 function save(){localStorage.setItem(KEY,JSON.stringify(games));refresh()}
 function refresh(){renderHome();renderLibrary();renderCatalog();renderStats()}
 function navigate(page){
